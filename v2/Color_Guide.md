@@ -1,0 +1,61 @@
+# 科研图与文字配色 / Research figure and text colors
+
+这套模板保留所供 COSMAL 演示文稿的红色标题与白底。建议将“学校 / 实验室视觉风格”与“数据的颜色编码”分开：标题和少量强调文字使用红色；数据系列使用固定的蓝、朱橙、青绿、紫红顺序。
+
+The template retains the supplied COSMAL deck’s red headings and white canvas. Use institutional red for headings and occasional emphasis, and a separate, consistent color mapping for scientific data.
+
+## 1. 文字与页面 / Text and canvas
+
+| 用途 / Use | HEX | RGB (0–255) | 建议 / Recommendation |
+|---|---|---|---|
+| 背景 / Background | `#FFFFFF` | 255, 255, 255 | 白底 / White |
+| 正文、公式、坐标 / Body, equations, axes | `#222222` | 34, 34, 34 | 默认文字色 / Default text |
+| 图注、引用 / Captions, references | `#595959` | 89, 89, 89 | 次级信息 / Secondary information |
+| 科研标题、强调 / Research heading, emphasis | `#CC0000` | 204, 0, 0 | 沿用 COSMAL 标题红 / COSMAL header red |
+| 管理标题 / Management heading | `#B00000` | 176, 0, 0 | 沿用年度报告的深红风格 / Annual-report red |
+| 辅助底色 / Supporting fill | `#F4F5F6` | 244, 245, 246 | 少量使用 / Use sparingly |
+| 网格 / Grid | `#D7DADD` | 215, 218, 221 | 细而浅 / Thin, subdued |
+
+建议：每页只强调少量关键词或一个关键结论；不要把整段正文染红。中文用微软雅黑，英文用 Calibri；标题约 28–32 pt，正文 22–26 pt，图内标注及图注优先达到 14–18 pt（以最终投影尺寸检查）。长标题换行或缩短，不压缩正文。
+
+Suggested sizes: titles 28–32 pt, body 22–26 pt, and plot labels/captions preferably 14–18 pt at the final slide size. Use Microsoft YaHei for Chinese and Calibri for English. Emphasize a few words or one finding, keeping equations and units dark. Shorten long titles instead of shrinking the body.
+
+## 2. 离散数据系列 / Discrete data series
+
+| 顺序 / Order | 颜色 / Color | HEX | RGB (0–255) | 配套标记 / Marker |
+|---|---|---|---|---|
+| A | 蓝 / Blue | `#0072B2` | 0, 114, 178 | 实线 + 圆点 / Solid + circle |
+| B | 朱橙 / Vermillion | `#D55E00` | 213, 94, 0 | 虚线 + 方块 / Dashed + square |
+| C | 青绿 / Bluish green | `#009E73` | 0, 158, 115 | 点划线 + 三角 / Dash-dot + triangle |
+| D | 紫红 / Reddish purple | `#CC79A7` | 204, 121, 167 | 点线 + 菱形 / Dotted + diamond |
+| 基准 / Reference | 灰 / Gray | `#777777` | 119, 119, 119 | 细虚线 / Thin dashed line |
+
+这些颜色选自 Okabe–Ito 配色。不同线型、标记或直接标签应与颜色一起使用；不要仅靠颜色区别曲线或状态。紫红更适合线条或较大的标记，不建议作为白底上的小字号正文色。参见 [Okabe 与 Ito 的 Color Universal Design](https://jfly.uni-koeln.de/color/)。
+
+These colors are selected from the Okabe–Ito palette. Combine colors with line styles, markers or direct labels; color alone should not carry the distinction. Purple is better used for lines and substantial markers than small text on white. See [Okabe and Ito, Color Universal Design](https://jfly.uni-koeln.de/color/).
+
+建议给你的科研图固定映射：两组实验条件优先蓝 / 朱橙；三个磁化分量可约定 $m_x$ 蓝、$m_y$ 朱橙、$m_z$ 青绿，并在整个报告中保持不变。同一条件的实验与模拟沿用同色，以散点 / 实线区分。若领域或论文已定义颜色含义，优先保留其含义并写清图例。
+
+For your research, a useful convention is blue / vermillion for two conditions, or blue / vermillion / green for $m_x$, $m_y$, $m_z$. Keep this mapping throughout the report. Use the same hue for experiment and simulation of one condition, distinguishing points from fitted/model lines. Preserve established field-specific meanings when applicable.
+
+## 3. 连续数值、正负与角度 / Magnitude, signed values and angles
+
+| 数据 / Data | 建议 / Suggested choice | 使用要点 / Usage |
+|---|---|---|
+| 强度、概率、温度等有序量 / Ordered magnitude | `viridis` 或 / or `cividis` | 顺序色图；标明数值与单位 / Sequential; label values and units |
+| 围绕零变化的差值、带符号分量 / Signed change around zero | 如 / e.g. `RdBu_r` | 发散色图；零点放在中性中心 / Diverging; neutral center at zero |
+| 相位、方位角 / Phase, azimuth | 如 / e.g. `twilight` | 循环色图；首尾连续 / Cyclic; endpoints join |
+| 不同材料、样品、状态 / Unordered categories | 上表离散色 / Discrete palette above | 不把颜色顺序误当作数值大小 / Do not imply magnitude |
+
+色图类型应匹配数据语义；比较面板尽可能共用颜色范围。以零为中心比较正负幅值时，可使用对称范围 $[-a,a]$；若有科学理由采用非对称范围，应明确标注。不要默认用彩虹色表示定量强度。模板中的色条仅是离散示意，实际作图请使用连续色图。依据：[Matplotlib 官方色图指南](https://matplotlib.org/stable/users/explain/colors/colormaps.html)。
+
+Match the map to the variable and use shared color limits across comparable panels. Symmetric limits $[-a,a]$ help compare signed magnitudes around zero; disclose a scientifically justified asymmetric scale. Avoid rainbow as the default for quantitative intensity. The template’s strips are schematic; use continuous maps for actual plots. See [Matplotlib’s colormap guide](https://matplotlib.org/stable/users/explain/colors/colormaps.html).
+
+## 4. 使用前检查 / Before presenting
+
+- 同一变量跨图、跨页同色；图例说明具体变量和单位。 / Keep mappings consistent and label variables and units.
+- 在最终页面尺寸检查线宽、字号、标记与色条；建议从 1.5–2.5 pt 线宽开始。 / Check at final slide size; 1.5–2.5 pt lines are a useful starting point.
+- 用灰度预览检查曲线能否靠线型和标记区分。 / Check whether line styles and markers remain distinct in grayscale.
+- 使用真实数据替换所有示例，并删除模板说明页。 / Replace synthetic data and remove instructional slides.
+
+研究模板第 15–16 页提供可编辑的色块与图表示例。 / Research slides 15–16 contain editable swatches and chart examples.

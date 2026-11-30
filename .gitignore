@@ -1,0 +1,14 @@
+.agents/
+.aws/
+.codex/
+.sisyphus/
+.venv/
+.ruff_cache/
+**/__pycache__/
+~$*
+v2/intermediates/
+v2/roundtrip/
+v2/artifacts/render/
+v2/artifacts/layout_checks/
+v2/delivery/
+v2/*.zip

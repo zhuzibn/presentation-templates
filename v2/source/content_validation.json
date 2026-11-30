@@ -1,0 +1,82 @@
+[
+  {
+    "file": "Management_CN.pptx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "0a54a80326ebe92550520ecd5c5c6888954f94781ef54a52a3d0c332aa705a30"
+  },
+  {
+    "file": "Management_CN.potx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "030d47c18e7ac7d6fb10de23d8cd3b08b8f290de1776a275862e593455f05959"
+  },
+  {
+    "file": "Management_EN.pptx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "60ec9287763702d3cf52012c7bd621e462d1f49a44167a7078358441c1e52c87"
+  },
+  {
+    "file": "Management_EN.potx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "553214407c887b9d4e2f23080ab8909b6347d37a740bd8be6817a2afa0ba1d2f"
+  },
+  {
+    "file": "Research_CN.pptx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "06536943b72162248bb2700f70ef5fa3af4964f0d312f0aab6b547864a6a9ea7"
+  },
+  {
+    "file": "Research_CN.potx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "035f32328a4826a9ecb8bb7badca8ea0de5481a9353536ed35e48d893d757511"
+  },
+  {
+    "file": "Research_EN.pptx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "31e5a0fee169c25a77da62cb17b6b5c2b98c15714b62e0520783e3bec2be94e4"
+  },
+  {
+    "file": "Research_EN.potx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "06ec7c94488ceeb8e7673303b63fb49c092eb93bc34f0c7307dc840efc753d6e"
+  }
+]
