@@ -134,5 +134,71 @@
       "11 | Blank",
       "12 | Objective / action / evidence"
     ]
+  },
+  {
+    "file": "Management_Blue_CN.pptx",
+    "slides": [
+      "年度工作与发展报告",
+      "汇报提纲",
+      "年度总体情况",
+      "年度目标与重点任务",
+      "考核指标与完成情况",
+      "重点工作：目标、举措与成效",
+      "建设成效：前后对照",
+      "人员、平台与服务能力",
+      "经费执行与资源使用",
+      "主要问题与改进措施",
+      "下一年度工作计划",
+      "提请讨论与决策事项",
+      "总结与讨论",
+      "模板使用与样式"
+    ],
+    "layouts": [
+      "01 | 封面",
+      "02 | 章节",
+      "03 | 标题与自由内容",
+      "04 | 整页研究图",
+      "05 | 研究图与结论",
+      "06 | 双图对照",
+      "07 | 四图组合",
+      "08 | 三栏",
+      "09 | 表格",
+      "10 | 两栏",
+      "11 | 空白",
+      "12 | 目标、行动与成效"
+    ]
+  },
+  {
+    "file": "Management_Blue_EN.pptx",
+    "slides": [
+      "Annual review & development",
+      "Report outline",
+      "Annual overview",
+      "Objectives & priority tasks",
+      "Targets & completion",
+      "Major initiative: objective, action & impact",
+      "Impact: before & after",
+      "People, facilities & services",
+      "Budget & resource use",
+      "Issues & improvement actions",
+      "Next-year work plan",
+      "Matters for decision",
+      "Summary & discussion",
+      "Template use & style"
+    ],
+    "layouts": [
+      "01 | Cover",
+      "02 | Section",
+      "03 | Title / free content",
+      "04 | Large figure",
+      "05 | Figure / findings",
+      "06 | Two figures",
+      "07 | Four figures",
+      "08 | Three columns",
+      "09 | Table",
+      "10 | Two columns",
+      "11 | Blank",
+      "12 | Objective / action / evidence"
+    ]
   }
 ]

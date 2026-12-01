@@ -10,7 +10,7 @@ Write-Output ('ENGINE='+$app.Version+'; PATH='+$app.Path)
 $anchor=$app.Presentations.Add(0)
 $deck=$null
 try {
- foreach($name in @('Management_EN','Management_CN','Research_EN','Research_CN')) {
+ foreach($name in @('Management_EN','Management_CN','Management_Blue_EN','Management_Blue_CN','Research_EN','Research_CN')) {
   $expectedSlides=if($name.StartsWith('Research')){16}else{14}
   foreach($ext in @('.pptx','.potx')) {
    $deck=$app.Presentations.Open((Join-Path $Folder ($name+$ext)),-1,0,0)

@@ -13,7 +13,7 @@ $oldAlerts=$app.DisplayAlerts
 $app.DisplayAlerts = 2
 $anchor=$app.Presentations.Add(0)
 try {
-    foreach ($name in @('Management_EN','Management_CN','Research_EN','Research_CN')) {
+    foreach ($name in @('Management_EN','Management_CN','Management_Blue_EN','Management_Blue_CN','Research_EN','Research_CN')) {
         $expectedSlides=if($name.StartsWith('Research')){16}else{14}
         foreach ($extension in @('.pptx','.potx')) {
             $file = Join-Path $Folder ($name + $extension)
@@ -63,6 +63,7 @@ try {
         }
     }
     $results | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $Folder 'powerpoint_validation.json')
+    Copy-Item -LiteralPath (Join-Path $Folder 'powerpoint_validation.json') -Destination (Join-Path $PSScriptRoot 'powerpoint_validation.json')
     [ordered]@{issues=@($fitIssues)} | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $PSScriptRoot 'text_fit_validation.json')
     Write-Output ('TEXT_FIT_CONCERNS='+$fitIssues.Count)
 } finally {

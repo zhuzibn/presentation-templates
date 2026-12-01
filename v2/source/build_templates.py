@@ -1,4 +1,4 @@
-"""v2.1: COSMAL/report styling with the approved QB evidence structure."""
+"""v2.2: COSMAL research and restrained red/blue management templates."""
 from pathlib import Path
 from copy import deepcopy
 import json
@@ -31,8 +31,11 @@ SERIES = ['blue', 'orange', 'green', 'purple']
 
 
 class Deck:
-    def __init__(self, kind, lang):
+    def __init__(self, kind, lang, blue_theme=False):
         self.kind, self.lang = kind, lang
+        self.blue_theme = blue_theme
+        self.report_color = '092E77' if blue_theme else C['report']
+        self.name = f'{kind}{"_Blue" if blue_theme else ""}_{lang}'
         self.cn = lang == 'CN'
         self.research = kind == 'Research'
         self.font = 'Microsoft YaHei' if self.cn else 'Calibri'
@@ -41,6 +44,8 @@ class Deck:
         self.titles = []
         cp = self.prs.core_properties
         cp.title = f'{kind} template | {lang} | v2.1 QB edition'
+        if not self.research:
+            cp.title = f'Management template | {lang} | v2.2 {"blue" if blue_theme else "red"}'
         cp.author = 'ShanghaiTech / COSMAL'
         cp.subject = 'Editable template; bracketed content and labelled sample data must be replaced.'
         self.theme()
@@ -51,7 +56,7 @@ class Deck:
         return cn if self.cn else en
 
     def col(self, key):
-        return RGBColor.from_string(C.get(key, key))
+        return RGBColor.from_string(self.report_color if key == 'report' else C.get(key, key))
 
     def theme(self):
         m = self.prs.slide_master
@@ -59,7 +64,7 @@ class Deck:
         root = etree.fromstring(part.blob)
         ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
         colors = dict(dk1=C['ink'], lt1=C['white'], dk2=C['muted'], lt2=C['pale'],
-                      accent1=C['red' if self.research else 'report'], accent2=C['blue'],
+                      accent1=C['red'] if self.research else self.report_color, accent2=C['blue'],
                       accent3=C['orange'], accent4=C['green'], accent5=C['purple'], accent6=C['gray'],
                       hlink=C['blue'], folHlink=C['purple'])
         for key, value in colors.items():
@@ -246,7 +251,7 @@ class Deck:
         picture_y=2.79 if self.research else 2.97
         picture_h=3.30 if self.research else 3.12
         for j,x in enumerate([.55,6.88]):
-            self.ph(layout,self.tr('证据与条件','Evidence and conditions'),(x,panel_y,5.87,.38),40+j,'body',19,'blue',True)
+            self.ph(layout,self.tr('证据与条件','Evidence and conditions'),(x,panel_y,5.87,.38),40+j,'body',19,'blue' if self.research else 'ink',True)
             self.slot(layout,(x,picture_y,5.87,picture_h),10+j)
         self.result_band(layout,self.tr('[数值]','[Value]'),self.tr('[指标与适用条件]','[Metric and conditions]'))
         self.ph(layout,self.tr('来源 / 数据口径','Source / reporting basis'),(.55,6.80,12.2,.26),30,'body',11,'muted')
@@ -257,13 +262,14 @@ class Deck:
                 self.tr('创新点','Innovation') if self.research else self.tr('改进举措','Action')]
         for i,(label,value) in enumerate(zip(labels,[question,approach])):
             yy=y+i*(.62 if self.research else .56)
-            self.text(s,label,.55,yy,1.40,.43,21,'red' if i==0 else 'blue',True)
+            color = ('red' if i==0 else 'blue') if self.research else 'ink'
+            self.text(s,label,.55,yy,1.40,.43,21,color,True)
             self.ph(s,value,(2.03,yy,10.70,.45),20+i,'body',23 if i==0 else 21,'ink',i==0)
 
     def result_band(self,s,value,description):
         self.rect(s,.55,6.25,12.20,.45,'pale')
-        self.text(s,self.tr('关键结果','Key result'),.76,6.32,1.40,.32,18,'red',True)
-        self.ph(s,value,(2.25,6.25,1.72,.44),50,'body',27,'red',True)
+        self.text(s,self.tr('关键结果','Key result'),.76,6.32,1.40,.32,18,'red' if self.research else 'ink',True)
+        self.ph(s,value,(2.25,6.25,1.72,.44),50,'body',27,'red' if self.research else 'report',True)
         self.ph(s,description,(4.18,6.31,8.22,.39),51,'body',22,'ink',True)
 
     def slide(self, title, layout=2, note=''):
@@ -352,7 +358,7 @@ class Deck:
         return self.chart(s,data,XL_CHART_TYPE.XY_SCATTER_LINES,box,self.tr('驱动量（归一化）','Drive (normalized)'),self.tr('响应（归一化）','Response (normalized)'),(0,1.1))
 
     def save(self):
-        path=ROOT/'intermediates'/f'{self.kind}_{self.lang}.pptx';self.prs.save(path)
+        path=ROOT/'intermediates'/f'{self.name}.pptx';self.prs.save(path)
         return dict(file=path.name,slides=self.titles,layouts=[l.name for l in self.prs.slide_layouts])
 
 
@@ -544,12 +550,12 @@ def management(t):
 
     s=t.slide(L('汇报提纲','Report outline'))
     for i,(cn,en) in enumerate([('年度目标与总体情况','Annual objectives & overview'),('重点工作与绩效指标','Major initiatives & performance'),('资源、问题与改进措施','Resources, issues & improvements'),('下一年度计划与决策事项','Next-year plan & decisions')]):
-        y=1.72+i*1.17;t.text(s,f'{i+1:02}',1.08,y,.76,.62,32,'report',True);t.text(s,L(cn,en),2.3,y+.07,9.8,.65,28)
+        y=1.72+i*1.17;t.text(s,f'{i+1:02}',1.08,y,.76,.62,32,'ink',True);t.text(s,L(cn,en),2.3,y+.07,9.8,.65,28)
 
     s=t.slide(L('年度总体情况','Annual overview'))
     for i,(cn,en,value) in enumerate([('重点任务完成','Priority tasks completed','[n / N]'),('年度目标达成','Annual target attainment','[xx%]'),('重点事项推进','Major initiatives advanced','[n]')]):
         x=.7+i*4.15
-        t.text(s,value,x,1.62,3.8,.95,43,'report',True)
+        t.text(s,value,x,1.62,3.8,.95,43,'report' if i==1 else 'ink',True)
         t.text(s,L(cn,en),x,2.80,3.8,.64,22,'ink',True)
     t.table(s,[L('方面','Area'),L('年度进展','Annual progress'),L('需要关注','Attention needed')],
             [[L('人才与团队','People & teams'),'[... ]','[... ]'],[L('科研与平台','Research & facilities'),'[... ]','[... ]'],[L('运行与服务','Operations & services'),'[... ]','[... ]']],
@@ -562,7 +568,7 @@ def management(t):
         x=.55+i*4.22
         t.rect(s,x,1.65,3.76,.73,col);t.text(s,L(cn,en),x+.15,1.82,3.46,.42,22,'white',True,PP_ALIGN.CENTER)
         for y,a,b,c,d in [(2.76,'年度目标','Annual objective','[明确产出与目标值]','[Output and target]'),(4.0,'关键任务','Key task','[行动与交付成果]','[Action and deliverable]'),(5.24,'责任与考核','Accountability','[负责人 / 时间 / 证据]','[Owner / date / evidence]')]:
-            t.text(s,L(a,b),x+.1,y,3.56,.40,21,col,True);t.text(s,L(c,d),x+.1,y+.53,3.56,.70,19)
+            t.text(s,L(a,b),x+.1,y,3.56,.40,21,'ink',True);t.text(s,L(c,d),x+.1,y+.53,3.56,.70,19)
     t.foot(s,L('沿用年度报告的三栏任务结构；每栏只保留一个主目标和一组可核验任务。','Three-column structure follows the supplied annual report; keep one objective and a verifiable task set per column.'))
 
     s=t.slide(L('考核指标与完成情况','Targets & completion'),8)
@@ -580,7 +586,7 @@ def management(t):
     for i,(cn,en) in enumerate([('（a）[交付成果与数据]','(a) [Deliverable and supporting data]'),
                                 ('（b）[验收与反馈证据]','(b) [Acceptance and feedback]')]):
         x=.55+i*6.33
-        t.ph(s,L(cn,en),(x,2.52,5.87,.38),40+i,'body',19,'blue',True)
+        t.ph(s,L(cn,en),(x,2.52,5.87,.38),40+i,'body',19,'ink',True)
         t.slot(s,(x,2.97,5.87,3.12),10+i)
     t.result_band(s,L('[数值]','[Value]'),L('[核心成效、统计范围与周期]','[Main impact, reporting scope and period]'))
     t.ph(s,L('来源：[验收记录 / 数据]    责任人：[姓名]    统计周期：[起止日期]',
@@ -589,9 +595,9 @@ def management(t):
 
     s=t.slide(L('建设成效：前后对照','Impact: before & after'),5)
     t.text(s,L('对照目标：[需要改善的问题与衡量指标]','Comparison objective: [problem and success measure]'),
-           .55,1.38,12.2,.43,23,'report',True)
+           .55,1.38,12.2,.43,23,'ink',True)
     for i,(cn,en,dc,de) in enumerate([('实施前','Before','[原有问题 / 基线]','[Problem / baseline]'),('实施后','After','[改进结果 / 当前状态]','[Improvement / current state]')]):
-        x=.55+i*6.33;t.text(s,L(cn,en)+'  '+L(dc,de),x,2.02,5.87,.45,21,'blue',True)
+        x=.55+i*6.33;t.text(s,L(cn,en)+'  '+L(dc,de),x,2.02,5.87,.45,21,'ink',True)
         t.slot(s,(x,2.65,5.87,3.44),10+i)
     t.result_band(s,L('[变化]','[Change]'),L('[改善幅度、比较基线与适用范围]','[Improvement, comparison baseline and scope]'))
     t.text(s,L('对照口径：[可比的时间段、样本或服务范围]    数据来源：[记录]',
@@ -607,12 +613,12 @@ def management(t):
     s=t.slide(L('经费执行与资源使用','Budget & resource use'))
     data=CategoryChartData();data.categories=[L('人员','People'),L('设备','Equipment'),L('运行','Operations')]
     data.add_series(L('预算','Budget'),[100,100,100]);data.add_series(L('执行','Actual'),[86,71,92])
-    t.text(s,L('管理目标：[预算执行要求与资源配置重点]','Objective: [budget requirements and resource priorities]'),.55,1.38,12.2,.43,23,'report',True)
+    t.text(s,L('管理目标：[预算执行要求与资源配置重点]','Objective: [budget requirements and resource priorities]'),.55,1.38,12.2,.43,23,'ink',True)
     t.text(s,L('示例数据 · 预算归一化为 100','ILLUSTRATIVE DATA · BUDGET = 100'),.6,2.08,7.3,.3,11,'muted')
     t.chart(s,data,XL_CHART_TYPE.COLUMN_CLUSTERED,(.55,2.56,7.2,3.50),'',L('预算占比（%）','Share of budget (%)'),(0,120))
     for y,cn,en,dc,de in [(2.12,'执行证据','Execution evidence','[总预算、支出与主要偏差]','[Budget, spend and material variance]'),
                          (4.12,'改进措施','Corrective action','[调整方案、审批事项与责任人]','[Adjustment, approval and owner]')]:
-        t.text(s,L(cn,en),8.35,y,4.3,.46,23,'blue',True)
+        t.text(s,L(cn,en),8.35,y,4.3,.46,23,'ink',True)
         t.text(s,L(dc,de),8.35,y+.64,4.3,1.10,21)
     t.result_band(s,L('[数值]','[Value]'),L('[执行判断与关键调整事项]','[Execution assessment and main adjustment]'))
     t.text(s,L('示例数据；替换真实预算口径，另行列示各科目的绝对金额。',
@@ -634,7 +640,7 @@ def management(t):
         y=2.58+i*.88;t.text(s,L(f'[任务 {i+1} / 责任部门]',f'[Priority {i+1} / owner]'),.65,y,3.15,.59,20)
         for j in range(4):t.rect(s,x0+j*gridw/4,y-.03,gridw/4-.03,.59,'pale')
         t.rect(s,x0+start*gridw/4+.08,y+.08,length*gridw/4-.20,.34,col)
-    t.text(s,L('关键里程碑：[时间]  [交付成果]  [验收标准]','Key milestone: [date]  [deliverable]  [acceptance criterion]'),.65,6.32,12,.43,21,'report',True)
+    t.text(s,L('关键里程碑：[时间]  [交付成果]  [验收标准]','Key milestone: [date]  [deliverable]  [acceptance criterion]'),.65,6.32,12,.43,21,'ink',True)
     t.foot(s,L('时间安排为版式示例；以实际计划替换任务名称和条形位置。','Schedule is a layout example; replace task names and bar positions with the actual plan.'))
 
     s=t.slide(L('提请讨论与决策事项','Matters for decision'),8)
@@ -644,18 +650,19 @@ def management(t):
     t.claim(s,'建议结论：[明确希望会议形成的决策与下一步责任安排]','Proposed conclusion: [state the decision and who will act on it]')
 
     s=t.slide(L('总结与讨论','Summary & discussion'))
-    t.text(s,L('[用一句话概括年度工作的总体判断]','[One sentence summarizing the year]'),.85,1.83,11.65,.88,30,'report',True)
+    t.text(s,L('[用一句话概括年度工作的总体判断]','[One sentence summarizing the year]'),.85,1.83,11.65,.88,30,'ink',True)
     for y,cn,en in [(3.3,'主要成效  [一项最重要的进展]','Main achievement  [the most important result]'),(4.35,'核心问题  [一个必须解决的瓶颈]','Key issue  [the bottleneck to resolve]'),(5.4,'下一步  [一项优先行动]','Next step  [one priority action]')]:
         t.text(s,L(cn,en),.9,y,11.55,.72,25)
 
     s=t.slide(L('模板使用与样式','Template use & style'))
-    for x,cn,en,dc,de in [(.65,'排版与文字','Type & layout','白底；红色标题；浅灰分隔。\n目标 → 举措 → 证据 → 成效。\n正文建议 22–26 pt。',
-                         'White canvas; red titles; gray divider.\nObjective → action → evidence → impact.\nBody text: 22–26 pt.'),
+    theme_cn,theme_en = ('深蓝','navy') if t.blue_theme else ('深红','red')
+    for x,cn,en,dc,de in [(.65,'排版与文字','Type & layout',f'白底；{theme_cn}标题与表头。\n正文深灰；每页只强调关键数值。\n正文建议 22–26 pt。',
+                         f'White canvas; {theme_en} titles and table headers.\nDark body; highlight only key values.\nBody text: 22–26 pt.'),
                         (7.08,'替换与复用','Replace & reuse','复制相近页面并替换方括号。\n表格与图表均可编辑。\n从“新建幻灯片”选择 12 个版式。',
                          'Duplicate a page; replace bracketed text.\nTables and charts remain editable.\nChoose from 12 layouts under New Slide.')]:
-        t.text(s,L(cn,en),x,1.63,5.55,.49,26,'report',True);t.text(s,L(dc,de),x,2.40,5.55,2.4,21)
+        t.text(s,L(cn,en),x,1.63,5.55,.49,26,'ink',True);t.text(s,L(dc,de),x,2.40,5.55,2.4,21)
     for i,(key,cn,en) in enumerate([('report','标题 / 强调','Headings'),('ink','正文','Body'),('blue','图表 A','Series A'),('orange','图表 B','Series B'),('green','图表 C','Series C')]):
-        x=.65+i*2.48;t.rect(s,x,5.30,.45,.45,key);t.text(s,L(cn,en),x+.62,5.27,1.68,.44,16,'ink',True);t.text(s,'#'+C[key],x+.62,5.83,1.68,.3,14,'muted')
+        x=.65+i*2.48;t.rect(s,x,5.30,.45,.45,key);t.text(s,L(cn,en),x+.62,5.27,1.68,.44,16,'ink',True);t.text(s,'#'+(t.report_color if key=='report' else C[key]),x+.62,5.83,1.68,.3,14,'muted')
     t.foot(s,L('本页为使用说明，正式汇报前删除。示例数据不代表真实机构绩效。','Remove this guide before presenting. Sample data do not describe actual institutional performance.'))
 
 
@@ -664,5 +671,7 @@ if __name__ == '__main__':
     for kind,build in [('Research',research),('Management',management)]:
         for lang in ['CN','EN']:
             deck=Deck(kind,lang);build(deck);manifest.append(deck.save())
+    for lang in ['CN','EN']:
+        deck=Deck('Management',lang,blue_theme=True);management(deck);manifest.append(deck.save())
     (ROOT/'source/manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     print([(x['file'],len(x['slides'])) for x in manifest])

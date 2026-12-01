@@ -6,7 +6,7 @@ $app=Connect-MicrosoftPowerPoint (Join-Path $root 'artifacts\Research_CN.pptx')
 $out=Join-Path $root 'artifacts\layout_checks'
 [void](New-Item -ItemType Directory -Force $out)
 $results=@()
-foreach($name in @('Research_CN','Research_EN','Management_CN','Management_EN')) {
+foreach($name in @('Research_CN','Research_EN','Management_CN','Management_EN','Management_Blue_CN','Management_Blue_EN')) {
  $source=Join-Path $root ('roundtrip\'+$name+'_layout12.pptx')
  $deck=$app.Presentations.Open($source,-1,0,0)
  try {

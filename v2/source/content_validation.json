@@ -1,5 +1,45 @@
 [
   {
+    "file": "Management_Blue_CN.pptx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "dc66b8f0d15002d3bf6cc716ce8d409d1fd33ae24355bf74b30e753b0db43d22"
+  },
+  {
+    "file": "Management_Blue_CN.potx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "7b4803606c726a68009df729ae5c1fc75ef0e5cf76f54cc9b08fc7a66a5479cd"
+  },
+  {
+    "file": "Management_Blue_EN.pptx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "a73a00c30436b056ed66ec06204418f9e3485ad94fd109d1a2bc612f0459d906"
+  },
+  {
+    "file": "Management_Blue_EN.potx",
+    "slides": 14,
+    "layouts": 12,
+    "editable_charts": 1,
+    "tables": 5,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "1d02badec2dcb9839669aa2ddc9bb034d4f3538bf14d92c8acbf536748778399"
+  },
+  {
     "file": "Management_CN.pptx",
     "slides": 14,
     "layouts": 12,
@@ -7,7 +47,7 @@
     "tables": 5,
     "text_notes_chart_data_tables_and_pictures_preserved": true,
     "roundtrip_content_preserved": true,
-    "sha256": "0a54a80326ebe92550520ecd5c5c6888954f94781ef54a52a3d0c332aa705a30"
+    "sha256": "ef4ad1df98640e3ea3f159fcd5cae2bcafa069f16a3d54bcaef4876b659e0d35"
   },
   {
     "file": "Management_CN.potx",
@@ -17,7 +57,7 @@
     "tables": 5,
     "text_notes_chart_data_tables_and_pictures_preserved": true,
     "roundtrip_content_preserved": true,
-    "sha256": "030d47c18e7ac7d6fb10de23d8cd3b08b8f290de1776a275862e593455f05959"
+    "sha256": "9397018fef74cfba690754b3e1bd60927e08011ae59245c2eaf41ddc6371dc1b"
   },
   {
     "file": "Management_EN.pptx",
@@ -27,7 +67,7 @@
     "tables": 5,
     "text_notes_chart_data_tables_and_pictures_preserved": true,
     "roundtrip_content_preserved": true,
-    "sha256": "60ec9287763702d3cf52012c7bd621e462d1f49a44167a7078358441c1e52c87"
+    "sha256": "5eeede855bc52e1bb9421bdf29e9502e4df212b6e3321dd8ed41202959303b6f"
   },
   {
     "file": "Management_EN.potx",
@@ -37,7 +77,7 @@
     "tables": 5,
     "text_notes_chart_data_tables_and_pictures_preserved": true,
     "roundtrip_content_preserved": true,
-    "sha256": "553214407c887b9d4e2f23080ab8909b6347d37a740bd8be6817a2afa0ba1d2f"
+    "sha256": "4f5a1b2487d06e7502f0d22b786c3af0115165d510f08d3fcc0c7b2e465f707d"
   },
   {
     "file": "Research_CN.pptx",

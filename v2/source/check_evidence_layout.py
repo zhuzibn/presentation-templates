@@ -4,7 +4,7 @@ from PIL import Image
 from pptx import Presentation
 
 ROOT=Path(__file__).resolve().parents[1]
-for kind in ['Research','Management']:
+for kind in ['Research','Management','Management_Blue']:
     for lang in ['CN','EN']:
         name=f'{kind}_{lang}';cn=lang=='CN'
         p=Presentation(ROOT/'intermediates'/f'{name}.pptx')

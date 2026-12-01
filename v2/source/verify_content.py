@@ -88,6 +88,6 @@ if __name__=='__main__':
                             'tables':sum(s['tables'] for s in actual['slides']),
                             'text_notes_chart_data_tables_and_pictures_preserved':True,
                             'roundtrip_content_preserved':True,'sha256':sha256(final.read_bytes()).hexdigest()})
-    assert len(records)==8
+    assert len(records)==12
     (ROOT/'source/content_validation.json').write_text(json.dumps(records,indent=2))
-    print('PASS: all 8 final files and 8 native round-trip files preserve slide/layout text, notes, chart data, table text and pictures.')
+    print('PASS: all 12 final files and 12 native round-trip files preserve slide/layout text, notes, chart data, table text and pictures.')

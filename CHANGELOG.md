@@ -53,6 +53,12 @@ Use the fields below where useful; omit inapplicable fields:
 - **Reference:** `README.md`; `v2/README.md`; `v2/source/QA.md`.
 - **Test Strategy:** Verified all eight final SHA-256 hashes against the content-validation record, checked Python syntax and staged scope, and verified private repository visibility and the pushed commit.
 
+### [v2.2.0] | 2026-11-30
+- **Type:** feat
+- **Description:** Reduced management-slide color emphasis to titles, table headers and selected key values, with dark body text, objectives, milestones and summaries. Added matching QB navy-blue Chinese and English decks and reusable templates; retained the existing layouts, charts and research deliverables.
+- **Reference:** `README.md`; `v2/Color_Guide.md`; `v2/source/QA.md`.
+- **Test Strategy:** Microsoft PowerPoint save/reopen, all-layout insertion, populated-placeholder checks, content and chart preservation, and native visual comparison of red and blue management variants.
+
 ---
 
 ## Section 2: Error & Solution Log

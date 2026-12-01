@@ -30,5 +30,21 @@
         "textFitIssues":  [
 
                           ]
+    },
+    {
+        "file":  "Management_Blue_CN",
+        "newLayoutInserted":  true,
+        "picturePlaceholdersFilled":  2,
+        "textFitIssues":  [
+
+                          ]
+    },
+    {
+        "file":  "Management_Blue_EN",
+        "newLayoutInserted":  true,
+        "picturePlaceholdersFilled":  2,
+        "textFitIssues":  [
+
+                          ]
     }
 ]
