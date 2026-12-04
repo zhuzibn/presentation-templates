@@ -1,6 +1,6 @@
 ﻿[
     {
-        "file":  "Research_CN",
+        "file":  "Research_Blue_CN",
         "newLayoutInserted":  true,
         "picturePlaceholdersFilled":  2,
         "textFitIssues":  [
@@ -8,23 +8,7 @@
                           ]
     },
     {
-        "file":  "Research_EN",
-        "newLayoutInserted":  true,
-        "picturePlaceholdersFilled":  2,
-        "textFitIssues":  [
-
-                          ]
-    },
-    {
-        "file":  "Management_CN",
-        "newLayoutInserted":  true,
-        "picturePlaceholdersFilled":  2,
-        "textFitIssues":  [
-
-                          ]
-    },
-    {
-        "file":  "Management_EN",
+        "file":  "Research_Blue_EN",
         "newLayoutInserted":  true,
         "picturePlaceholdersFilled":  2,
         "textFitIssues":  [
@@ -33,14 +17,6 @@
     },
     {
         "file":  "Management_Blue_CN",
-        "newLayoutInserted":  true,
-        "picturePlaceholdersFilled":  2,
-        "textFitIssues":  [
-
-                          ]
-    },
-    {
-        "file":  "Management_Blue_EN",
         "newLayoutInserted":  true,
         "picturePlaceholdersFilled":  2,
         "textFitIssues":  [

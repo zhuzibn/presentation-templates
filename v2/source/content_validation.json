@@ -1,5 +1,45 @@
 [
   {
+    "file": "Research_Blue_CN.pptx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "38bfc0a5b300862da78ed8e44f9ecf16b6e36afbf59a8122b0a2d20fc5d5c04e"
+  },
+  {
+    "file": "Research_Blue_CN.potx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "10262ab1296cb5f978af9a553d3038052bbd3020de54449b829cbb6028c5e419"
+  },
+  {
+    "file": "Research_Blue_EN.pptx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "ba09a3f77c3173297e86c7e89468130d34640da0b635742bfe747d6a635cc700"
+  },
+  {
+    "file": "Research_Blue_EN.potx",
+    "slides": 16,
+    "layouts": 12,
+    "editable_charts": 4,
+    "tables": 2,
+    "text_notes_chart_data_tables_and_pictures_preserved": true,
+    "roundtrip_content_preserved": true,
+    "sha256": "090d3e0f08e5851ce82e0dd85d153c19b73e4a1e1a3bb613a4e210d8747308fa"
+  },
+  {
     "file": "Management_Blue_CN.pptx",
     "slides": 14,
     "layouts": 12,
@@ -7,7 +47,7 @@
     "tables": 5,
     "text_notes_chart_data_tables_and_pictures_preserved": true,
     "roundtrip_content_preserved": true,
-    "sha256": "dc66b8f0d15002d3bf6cc716ce8d409d1fd33ae24355bf74b30e753b0db43d22"
+    "sha256": "27b5b779881267ac8e1915cdb602a8ac84ffceafd80e055af2e84a2c5ab674f4"
   },
   {
     "file": "Management_Blue_CN.potx",
@@ -17,106 +57,6 @@
     "tables": 5,
     "text_notes_chart_data_tables_and_pictures_preserved": true,
     "roundtrip_content_preserved": true,
-    "sha256": "7b4803606c726a68009df729ae5c1fc75ef0e5cf76f54cc9b08fc7a66a5479cd"
-  },
-  {
-    "file": "Management_Blue_EN.pptx",
-    "slides": 14,
-    "layouts": 12,
-    "editable_charts": 1,
-    "tables": 5,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "a73a00c30436b056ed66ec06204418f9e3485ad94fd109d1a2bc612f0459d906"
-  },
-  {
-    "file": "Management_Blue_EN.potx",
-    "slides": 14,
-    "layouts": 12,
-    "editable_charts": 1,
-    "tables": 5,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "1d02badec2dcb9839669aa2ddc9bb034d4f3538bf14d92c8acbf536748778399"
-  },
-  {
-    "file": "Management_CN.pptx",
-    "slides": 14,
-    "layouts": 12,
-    "editable_charts": 1,
-    "tables": 5,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "ef4ad1df98640e3ea3f159fcd5cae2bcafa069f16a3d54bcaef4876b659e0d35"
-  },
-  {
-    "file": "Management_CN.potx",
-    "slides": 14,
-    "layouts": 12,
-    "editable_charts": 1,
-    "tables": 5,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "9397018fef74cfba690754b3e1bd60927e08011ae59245c2eaf41ddc6371dc1b"
-  },
-  {
-    "file": "Management_EN.pptx",
-    "slides": 14,
-    "layouts": 12,
-    "editable_charts": 1,
-    "tables": 5,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "5eeede855bc52e1bb9421bdf29e9502e4df212b6e3321dd8ed41202959303b6f"
-  },
-  {
-    "file": "Management_EN.potx",
-    "slides": 14,
-    "layouts": 12,
-    "editable_charts": 1,
-    "tables": 5,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "4f5a1b2487d06e7502f0d22b786c3af0115165d510f08d3fcc0c7b2e465f707d"
-  },
-  {
-    "file": "Research_CN.pptx",
-    "slides": 16,
-    "layouts": 12,
-    "editable_charts": 4,
-    "tables": 2,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "06536943b72162248bb2700f70ef5fa3af4964f0d312f0aab6b547864a6a9ea7"
-  },
-  {
-    "file": "Research_CN.potx",
-    "slides": 16,
-    "layouts": 12,
-    "editable_charts": 4,
-    "tables": 2,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "035f32328a4826a9ecb8bb7badca8ea0de5481a9353536ed35e48d893d757511"
-  },
-  {
-    "file": "Research_EN.pptx",
-    "slides": 16,
-    "layouts": 12,
-    "editable_charts": 4,
-    "tables": 2,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "31e5a0fee169c25a77da62cb17b6b5c2b98c15714b62e0520783e3bec2be94e4"
-  },
-  {
-    "file": "Research_EN.potx",
-    "slides": 16,
-    "layouts": 12,
-    "editable_charts": 4,
-    "tables": 2,
-    "text_notes_chart_data_tables_and_pictures_preserved": true,
-    "roundtrip_content_preserved": true,
-    "sha256": "06ec7c94488ceeb8e7673303b63fb49c092eb93bc34f0c7307dc840efc753d6e"
+    "sha256": "97d4d4fed7edcb30f1a5d7c79b9b9b4baea17d6ec8b00df95384f4b4cae14090"
   }
 ]

@@ -62,9 +62,8 @@ def snapshot(path):
 
 if __name__=='__main__':
     records=[]
-    for source in sorted((ROOT/'intermediates').glob('*.pptx')):
-        if source.name.startswith('~$'):
-            continue
+    for name in ['Research_Blue_CN','Research_Blue_EN','Management_Blue_CN']:
+        source=ROOT/'intermediates'/f'{name}.pptx'
         expected=snapshot(source)
         count=16 if source.stem.startswith('Research') else 14
         assert len(expected['slides'])==count and len(expected['layouts'])==12
@@ -88,6 +87,6 @@ if __name__=='__main__':
                             'tables':sum(s['tables'] for s in actual['slides']),
                             'text_notes_chart_data_tables_and_pictures_preserved':True,
                             'roundtrip_content_preserved':True,'sha256':sha256(final.read_bytes()).hexdigest()})
-    assert len(records)==12
+    assert len(records)==6
     (ROOT/'source/content_validation.json').write_text(json.dumps(records,indent=2))
-    print('PASS: all 12 final files and 12 native round-trip files preserve slide/layout text, notes, chart data, table text and pictures.')
+    print('PASS: all 6 final files and 6 native round-trip files preserve slide/layout text, notes, chart data, table text and pictures.')

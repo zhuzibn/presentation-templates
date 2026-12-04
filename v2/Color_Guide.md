@@ -1,8 +1,8 @@
 # 演示文稿与科研图配色 / Presentation and research figure colors
 
-这套模板保留所供 COSMAL 演示文稿的红色标题与白底。建议将“学校 / 实验室视觉风格”与“数据的颜色编码”分开：标题和少量强调文字使用红色；数据系列使用固定的蓝、朱橙、青绿、紫红顺序。
+这套模板以白底、深蓝主题为主；科研提供中英文，管理仅提供中文。红色版本与英文管理版本保存在 [backup/](backup/README.md)，不再维护。建议将“学校 / 实验室视觉风格”与“数据的颜色编码”分开：标题和少量强调文字使用主题色；数据系列使用固定的蓝、朱橙、青绿、紫红顺序。
 
-The template retains the supplied COSMAL deck’s red headings and white canvas. Use institutional red for headings and occasional emphasis, and a separate, consistent color mapping for scientific data.
+Research CN/EN and management CN use white canvases with a navy theme. Retired red and English management variants are preserved in [backup/](backup/README.md). Use navy for headings and occasional emphasis, and a separate, consistent color mapping for scientific data.
 
 ## 1. 文字与页面 / Text and canvas
 
@@ -11,25 +11,34 @@ The template retains the supplied COSMAL deck’s red headings and white canvas.
 | 背景 / Background | `#FFFFFF` | 255, 255, 255 | 白底 / White |
 | 正文、公式、坐标 / Body, equations, axes | `#222222` | 34, 34, 34 | 默认文字色 / Default text |
 | 图注、引用 / Captions, references | `#595959` | 89, 89, 89 | 次级信息 / Secondary information |
-| 科研标题、强调 / Research heading, emphasis | `#CC0000` | 204, 0, 0 | 沿用 COSMAL 标题红 / COSMAL header red |
-| 管理深红主题 / Management red theme | `#B00000` | 176, 0, 0 | 标题、表头、关键数值 / Titles, table headers, key values |
-| 管理深蓝主题 / Management blue theme | `#092E77` | 9, 46, 119 | QB 深蓝；与红色版相同布局 / QB navy; same layout as red |
+| 科研深蓝主题 / Research blue theme | `#092E77` | 9, 46, 119 | 标题栏、表头与重点文字 / Banner, table headers and emphasis |
+| 管理深蓝主题 / Management blue theme | `#092E77` | 9, 46, 119 | 标题、表头、关键数值 / Titles, table headers, key values |
 | 辅助底色 / Supporting fill | `#F4F5F6` | 244, 245, 246 | 少量使用 / Use sparingly |
 | 网格 / Grid | `#D7DADD` | 215, 218, 221 | 细而浅 / Thin, subdued |
 
-建议：每页只强调少量关键词或一个关键结论；不要把整段正文染红。中文用微软雅黑，英文用 Calibri；标题约 28–32 pt，正文 22–26 pt，图内标注及图注优先达到 14–18 pt（以最终投影尺寸检查）。长标题换行或缩短，不压缩正文。
+建议：每页只强调少量关键词或一个关键结论；不要把整段正文染成主题色。中文用微软雅黑，英文用 Calibri；标题约 28–32 pt，正文 22–26 pt，图内标注及图注优先达到 14–18 pt（以最终投影尺寸检查）。长标题换行或缩短，不压缩正文。
 
 Suggested sizes: titles 28–32 pt, body 22–26 pt, and plot labels/captions preferably 14–18 pt at the final slide size. Use Microsoft YaHei for Chinese and Calibri for English. Emphasize a few words or one finding, keeping equations and units dark. Shorten long titles instead of shrinking the body.
 
+页脚来源说明与页码统一约 16 pt；所有模板均不再显示左下角的学校 / 实验室 / 机构汇报标签。保留页面内的来源说明及右下角自动页码。
+
+Source/footer lines and page numbers use approximately 16 pt. All templates omit the lower-left institutional label; slide-specific source notes and automatic page numbers remain.
+
+### 科研深蓝主题 / Research blue theme
+
+科研蓝版保留原版布局与标识颜色，将原红色标题栏、表头及重点文字改为深蓝 `#092E77`。标题栏末端渐变至浅蓝 `#A8BDE2`；主题强调色及版式占位符默认颜色同步更新。科学图片、图表系列和色图示例保持原样；第 16 页的主题色示例标明对应的 HEX 值。
+
+The blue research variant preserves the original layout and logo colors, replacing red banner, table-header and emphasis colors with navy `#092E77`. The banner fades to pale blue `#A8BDE2` at its right edge. Theme accents and layout placeholder defaults match the new palette. Scientific images, chart-series colors and colormap examples remain unchanged; slide 16 labels the selected theme's HEX value.
+
 ### 管理模板的重点层级 / Management emphasis
 
-两套管理主题均以白底、深灰正文（`#222222`）为主。主题色保留在封面、页标题和表头；正文中的目标、里程碑、总结与提纲序号使用深灰，通过字号与粗体建立层级。证据页只给关键结果数值着色，标签和说明保持深灰。总览页默认只强调年度目标达成率，填写时可将强调转移到最重要的一项指标，不要同时给所有数字着色。
+中文管理模板以白底、深灰正文（`#222222`）为主。主题色保留在封面、页标题和表头；正文中的目标、里程碑、总结与提纲序号使用深灰，通过字号与粗体建立层级。证据页只给关键结果数值着色，标签和说明保持深灰。总览页默认只强调年度目标达成率，填写时可将强调转移到最重要的一项指标，不要同时给所有数字着色。
 
-Both management themes use white backgrounds and dark body text (`#222222`). Keep theme color on the cover, slide titles and table headers. Use size and bold weight for objectives, milestones, summaries and agenda numbers. On evidence pages, color only the key result value, keeping its label and explanation dark. The overview highlights annual target attainment by default; move the emphasis to the most important metric for the actual report instead of coloring every number.
+The Chinese management template uses white backgrounds and dark body text (`#222222`). Keep theme color on the cover, slide titles and table headers. Use size and bold weight for objectives, milestones, summaries and agenda numbers. On evidence pages, color only the key result value, keeping its label and explanation dark. The overview highlights annual target attainment by default; move the emphasis to the most important metric for the actual report instead of coloring every number.
 
-主题色同步到 PowerPoint 主题、版式与占位符默认样式。图表系列颜色与主题色分开，红蓝版本共用相同数据颜色；两套均保留原始学校标识。普通页面不额外使用 QB 的电路装饰或大幅蓝色正文。
+主题色同步到 PowerPoint 主题、版式与占位符默认样式。图表系列颜色与主题色分开，保留原有数据颜色和学校标识。普通页面不额外使用 QB 的电路装饰或大幅蓝色正文。
 
-Theme color is also applied to PowerPoint theme accents, layouts and placeholder defaults. Chart series keep the same independent color mapping in both variants; the supplied university logo is preserved. The blue variant uses the existing management layout without QB's circuit decoration or extensive blue body text.
+Theme color is also applied to PowerPoint theme accents, layouts and placeholder defaults. Chart series keep their independent color mapping; the supplied university logo is preserved. The template uses the existing management layout without QB's circuit decoration or extensive blue body text.
 
 ## 2. 离散数据系列 / Discrete data series
 

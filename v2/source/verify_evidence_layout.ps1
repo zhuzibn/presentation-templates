@@ -2,11 +2,11 @@ $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new()
 $root=Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'connect_powerpoint.ps1')
-$app=Connect-MicrosoftPowerPoint (Join-Path $root 'artifacts\Research_CN.pptx')
+$app=Connect-MicrosoftPowerPoint (Join-Path $root 'artifacts\Research_Blue_CN.pptx')
 $out=Join-Path $root 'artifacts\layout_checks'
 [void](New-Item -ItemType Directory -Force $out)
 $results=@()
-foreach($name in @('Research_CN','Research_EN','Management_CN','Management_EN','Management_Blue_CN','Management_Blue_EN')) {
+foreach($name in @('Research_Blue_CN','Research_Blue_EN','Management_Blue_CN')) {
  $source=Join-Path $root ('roundtrip\'+$name+'_layout12.pptx')
  $deck=$app.Presentations.Open($source,-1,0,0)
  try {

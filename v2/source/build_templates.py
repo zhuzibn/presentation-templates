@@ -1,4 +1,4 @@
-"""v2.2: COSMAL research and restrained red/blue management templates."""
+"""v2.4: Blue research CN/EN and management CN templates."""
 from pathlib import Path
 from copy import deepcopy
 import json
@@ -24,28 +24,29 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'source/assets'
 W, H = 13.333333, 7.5
-C = dict(ink='222222', muted='595959', red='CC0000', report='B00000',
+C = dict(ink='222222', muted='595959',
          blue='0072B2', orange='D55E00', green='009E73', purple='CC79A7',
          pale='F4F5F6', line='D7DADD', white='FFFFFF', gray='777777')
 SERIES = ['blue', 'orange', 'green', 'purple']
 
 
 class Deck:
-    def __init__(self, kind, lang, blue_theme=False):
+    def __init__(self, kind, lang):
         self.kind, self.lang = kind, lang
-        self.blue_theme = blue_theme
-        self.report_color = '092E77' if blue_theme else C['report']
-        self.name = f'{kind}{"_Blue" if blue_theme else ""}_{lang}'
+        self.report_color = '092E77'
+        self.name = f'{kind}_Blue_{lang}'
         self.cn = lang == 'CN'
         self.research = kind == 'Research'
+        self.research_color = '092E77'
         self.font = 'Microsoft YaHei' if self.cn else 'Calibri'
         self.prs = Presentation()
         self.prs.slide_width, self.prs.slide_height = Inches(W), Inches(H)
         self.titles = []
         cp = self.prs.core_properties
-        cp.title = f'{kind} template | {lang} | v2.1 QB edition'
         if not self.research:
-            cp.title = f'Management template | {lang} | v2.2 {"blue" if blue_theme else "red"}'
+            cp.title = f'Management template | {lang} | v2.2 blue'
+        else:
+            cp.title = f'Research template | {lang} | v2.3 blue'
         cp.author = 'ShanghaiTech / COSMAL'
         cp.subject = 'Editable template; bracketed content and labelled sample data must be replaced.'
         self.theme()
@@ -56,6 +57,8 @@ class Deck:
         return cn if self.cn else en
 
     def col(self, key):
+        if key == 'red' and self.research:
+            return RGBColor.from_string(self.research_color)
         return RGBColor.from_string(self.report_color if key == 'report' else C.get(key, key))
 
     def theme(self):
@@ -64,7 +67,7 @@ class Deck:
         root = etree.fromstring(part.blob)
         ns = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
         colors = dict(dk1=C['ink'], lt1=C['white'], dk2=C['muted'], lt2=C['pale'],
-                      accent1=C['red'] if self.research else self.report_color, accent2=C['blue'],
+                      accent1=self.research_color if self.research else self.report_color, accent2=C['blue'],
                       accent3=C['orange'], accent4=C['green'], accent5=C['purple'], accent6=C['gray'],
                       hlink=C['blue'], folHlink=C['purple'])
         for key, value in colors.items():
@@ -152,11 +155,10 @@ class Deck:
         for sh in list(m.shapes): m._element.spTree.remove(sh._element)
         m.shapes._cached_max_shape_id = 1
         m.background.fill.solid(); m.background.fill.fore_color.rgb = self.col('white')
-        self.text(m, 'COSMAL | ShanghaiTech University' if self.research else self.tr('上海科技大学  ·  部门 / 机构汇报', 'ShanghaiTech University  |  Institutional report'),
-                  .55, 7.14, 10.8, .20, 10, 'muted')
-        num = self.text(m, '', 12.1, 7.11, .65, .24, 11, 'muted', align=PP_ALIGN.RIGHT)
+        num = self.text(m, '', 12.1, 7.11, .65, .34, 16, 'muted', align=PP_ALIGN.RIGHT)
+        num.text_frame.paragraphs[0].font.size = Pt(16)
         fld = OxmlElement('a:fld'); fld.set('id', '{'+str(uuid.uuid4()).upper()+'}'); fld.set('type','slidenum')
-        rp = OxmlElement('a:rPr'); rp.set('sz','1100'); fld.append(rp)
+        rp = OxmlElement('a:rPr'); rp.set('sz','1600'); fld.append(rp)
         v = OxmlElement('a:t'); v.text = '1'; fld.append(v); num.text_frame.paragraphs[0]._p.append(fld)
 
     def header(self, layout, cover=False):
@@ -167,7 +169,8 @@ class Deck:
                 if e.tag in (qn('a:solidFill'), qn('a:gradFill')): sp.remove(e)
             grad = OxmlElement('a:gradFill'); grad.set('rotWithShape','1')
             gs = OxmlElement('a:gsLst')
-            for pos, color in [('0','CC0000'),('81000','CC0000'),('100000','FF9F9F')]:
+            tint = 'A8BDE2'
+            for pos, color in [('0',self.research_color),('81000',self.research_color),('100000',tint)]:
                 g = OxmlElement('a:gs'); g.set('pos',pos)
                 c = OxmlElement('a:srgbClr'); c.set('val',color); g.append(c); gs.append(g)
             grad.append(gs); lin=OxmlElement('a:lin');lin.set('ang','0');lin.set('scaled','1');grad.append(lin)
@@ -220,7 +223,7 @@ class Deck:
             if i==9:
                 for j in range(2):self.ph(layout,self.tr('栏目标题\n\n填写内容','Column title\n\nAdd content'),(.55+6.33*j,1.65,5.87,4.9),20+j)
             if i==8:self.ph(layout,self.tr('插入表格','Insert table'),(.55,1.55,12.2,4.9),20,'tbl')
-            if i in (3,4,5,6,8):self.ph(layout,self.tr('图注 / 来源 / 关键条件','Caption / source / conditions'),(.55,6.62,12.2,.3),30,'body',12,'muted')
+            if i in (3,4,5,6,8):self.ph(layout,self.tr('图注 / 来源 / 关键条件','Caption / source / conditions'),(.55,6.62,12.2,.36),30,'body',16,'muted')
         self.evidence_layout()
 
     def evidence_layout(self):
@@ -254,7 +257,7 @@ class Deck:
             self.ph(layout,self.tr('证据与条件','Evidence and conditions'),(x,panel_y,5.87,.38),40+j,'body',19,'blue' if self.research else 'ink',True)
             self.slot(layout,(x,picture_y,5.87,picture_h),10+j)
         self.result_band(layout,self.tr('[数值]','[Value]'),self.tr('[指标与适用条件]','[Metric and conditions]'))
-        self.ph(layout,self.tr('来源 / 数据口径','Source / reporting basis'),(.55,6.80,12.2,.26),30,'body',11,'muted')
+        self.ph(layout,self.tr('来源 / 数据口径','Source / reporting basis'),(.55,6.80,12.2,.36),30,'body',16,'muted')
 
     def evidence_rows(self,s,question,approach):
         y=1.12 if self.research else 1.38
@@ -284,7 +287,7 @@ class Deck:
 
     def foot(self,s,content=None):
         self.text(s,content or self.tr('来源：[文献 / 数据文件]    条件：[样本、单位、参数范围]',
-                                    'Source: [reference / data file]    Conditions: [sample, units, parameter range]'),.55,6.74,12.1,.27,11,'muted')
+                                    'Source: [reference / data file]    Conditions: [sample, units, parameter range]'),.55,6.74,12.1,.36,16,'muted')
 
     def claim(self,s,cn,en,y=6.10):
         self.rect(s,.55,y,12.2,.47,'pale')
@@ -391,7 +394,7 @@ def evidence_example(t,worked=False):
     t.ph(s,'Xu, Zhu* et al., Phys. Rev. Lett. 135, 126703 (2025)' if worked else
          L('来源：[文献 / 数据]    条件：[样本、单位、适用范围]',
            'Source: [reference / data]    Conditions: [sample, units, scope]'),
-         (.55,6.80,12.2,.26),30,'body',11,'muted')
+         (.55,6.80,12.2,.36),30,'body',16,'muted')
 
 
 def research(t):
@@ -460,7 +463,7 @@ def research(t):
         t.text(s,L(detailcn,detailen),8.6,y+.58,4.0,.95,21)
     t.result_band(s,L('[数值]','[Value]'),L('[核心结论与适用条件]','[Main finding and applicable conditions]'))
     t.text(s,L('示例数据；来源：[数据文件]    条件：[样本、单位、参数范围]',
-               'Illustrative data; source: [data file]    Conditions: [sample, units, parameter range]'),.55,6.80,12.2,.26,11,'muted')
+               'Illustrative data; source: [data file]    Conditions: [sample, units, parameter range]'),.55,6.80,12.2,.36,16,'muted')
 
     evidence_example(t)
     evidence_example(t,worked=True)
@@ -523,7 +526,7 @@ def color_slides(t):
     s.notes_slide.notes_text_frame.text += '\nhttps://jfly.uni-koeln.de/color/'
 
     s=t.slide(L('文字、色图与视觉层级','Text colors & colormaps'))
-    for y,key,cn,en in [(1.50,'ink','正文 / 坐标  #222222','Body / axes  #222222'),(2.22,'muted','图注 / 引用  #595959','Captions / citations  #595959'),(2.94,'red','标题 / 关键结论  #CC0000','Headings / emphasis  #CC0000')]:
+    for y,key,cn,en in [(1.50,'ink','正文 / 坐标  #222222','Body / axes  #222222'),(2.22,'muted','图注 / 引用  #595959','Captions / citations  #595959'),(2.94,'red',f'标题 / 关键结论  #{t.research_color}',f'Headings / emphasis  #{t.research_color}')]:
         t.rect(s,.65,y,.35,.35,key);t.text(s,L(cn,en),1.2,y-.04,5.1,.47,22,key,True)
     t.text(s,L('白底；每页只强调少量关键词。\n正文 22–26 pt，图注建议 ≥14 pt。\n公式、变量与单位保持深色。',
               'White background; emphasize sparingly.\nBody: 22–26 pt; figure captions: ≥14 pt.\nKeep equations, variables and units dark.'),.65,4.1,5.8,1.75,20)
@@ -591,7 +594,7 @@ def management(t):
     t.result_band(s,L('[数值]','[Value]'),L('[核心成效、统计范围与周期]','[Main impact, reporting scope and period]'))
     t.ph(s,L('来源：[验收记录 / 数据]    责任人：[姓名]    统计周期：[起止日期]',
              'Source: [acceptance record / data]    Owner: [name]    Reporting period: [dates]'),
-         (.55,6.80,12.2,.26),30,'body',11,'muted')
+         (.55,6.80,12.2,.36),30,'body',16,'muted')
 
     s=t.slide(L('建设成效：前后对照','Impact: before & after'),5)
     t.text(s,L('对照目标：[需要改善的问题与衡量指标]','Comparison objective: [problem and success measure]'),
@@ -601,7 +604,7 @@ def management(t):
         t.slot(s,(x,2.65,5.87,3.44),10+i)
     t.result_band(s,L('[变化]','[Change]'),L('[改善幅度、比较基线与适用范围]','[Improvement, comparison baseline and scope]'))
     t.text(s,L('对照口径：[可比的时间段、样本或服务范围]    数据来源：[记录]',
-               'Comparison basis: [comparable periods, samples or service scope]    Source: [record]'),.55,6.80,12.2,.26,11,'muted')
+               'Comparison basis: [comparable periods, samples or service scope]    Source: [record]'),.55,6.80,12.2,.36,16,'muted')
 
     s=t.slide(L('人员、平台与服务能力','People, facilities & services'),8)
     t.table(s,[L('资源 / 能力','Resource / capacity'),L('当前情况','Current position'),L('年度变化','Annual change'),L('下一步需求','Next need')],
@@ -622,7 +625,7 @@ def management(t):
         t.text(s,L(dc,de),8.35,y+.64,4.3,1.10,21)
     t.result_band(s,L('[数值]','[Value]'),L('[执行判断与关键调整事项]','[Execution assessment and main adjustment]'))
     t.text(s,L('示例数据；替换真实预算口径，另行列示各科目的绝对金额。',
-               'Illustrative data; replace reporting definitions and show absolute amounts separately.'),.55,6.80,12.2,.26,11,'muted')
+               'Illustrative data; replace reporting definitions and show absolute amounts separately.'),.55,6.80,12.2,.36,16,'muted')
 
     s=t.slide(L('主要问题与改进措施','Issues & improvement actions'),8)
     t.table(s,[L('问题 / 风险','Issue / risk'),L('影响','Impact'),L('改进措施','Action'),L('责任人','Owner'),L('期限','Due')],
@@ -655,7 +658,7 @@ def management(t):
         t.text(s,L(cn,en),.9,y,11.55,.72,25)
 
     s=t.slide(L('模板使用与样式','Template use & style'))
-    theme_cn,theme_en = ('深蓝','navy') if t.blue_theme else ('深红','red')
+    theme_cn,theme_en = '深蓝','navy'
     for x,cn,en,dc,de in [(.65,'排版与文字','Type & layout',f'白底；{theme_cn}标题与表头。\n正文深灰；每页只强调关键数值。\n正文建议 22–26 pt。',
                          f'White canvas; {theme_en} titles and table headers.\nDark body; highlight only key values.\nBody text: 22–26 pt.'),
                         (7.08,'替换与复用','Replace & reuse','复制相近页面并替换方括号。\n表格与图表均可编辑。\n从“新建幻灯片”选择 12 个版式。',
@@ -668,10 +671,8 @@ def management(t):
 
 if __name__ == '__main__':
     manifest=[]
-    for kind,build in [('Research',research),('Management',management)]:
-        for lang in ['CN','EN']:
+    for kind,build,languages in [('Research',research,['CN','EN']),('Management',management,['CN'])]:
+        for lang in languages:
             deck=Deck(kind,lang);build(deck);manifest.append(deck.save())
-    for lang in ['CN','EN']:
-        deck=Deck('Management',lang,blue_theme=True);management(deck);manifest.append(deck.save())
     (ROOT/'source/manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     print([(x['file'],len(x['slides'])) for x in manifest])

@@ -7,13 +7,13 @@ $scratch = Join-Path (Split-Path $PSScriptRoot -Parent) 'roundtrip'
 [void](New-Item -ItemType Directory -Force $scratch)
 $existed = @(Get-Process POWERPNT -ErrorAction SilentlyContinue).Count -gt 0
 . (Join-Path $PSScriptRoot 'connect_powerpoint.ps1')
-$app=Connect-MicrosoftPowerPoint (Join-Path $Folder 'Management_EN.pptx')
+$app=Connect-MicrosoftPowerPoint (Join-Path $Folder 'Management_Blue_CN.pptx')
 $app.Visible=-1
 $oldAlerts=$app.DisplayAlerts
 $app.DisplayAlerts = 2
 $anchor=$app.Presentations.Add(0)
 try {
-    foreach ($name in @('Management_EN','Management_CN','Management_Blue_EN','Management_Blue_CN','Research_EN','Research_CN')) {
+    foreach ($name in @('Research_Blue_CN','Research_Blue_EN','Management_Blue_CN')) {
         $expectedSlides=if($name.StartsWith('Research')){16}else{14}
         foreach ($extension in @('.pptx','.potx')) {
             $file = Join-Path $Folder ($name + $extension)

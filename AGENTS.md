@@ -2,6 +2,10 @@
 
 These rules apply to the research and management templates in this repository.
 
+Maintain only the blue research templates in Chinese and English and the blue
+management template in Chinese. Retired red and English management files in
+`v2/backup/` are frozen backups, excluded from normal builds and validation.
+
 ## Typography
 
 Follow the existing typography guidance in [v2/Color_Guide.md](v2/Color_Guide.md).
@@ -19,8 +23,9 @@ different typography for the task:
 - Preserve the existing hierarchy when editing a supplied layout. Cover and
   section headings, table text, evidence-panel headings and numeric callouts
   have role-specific sizes; the ranges above are not a blanket resize rule.
-- Existing source lines, footers and page numbers use approximately 10–12 pt.
-  Keep these separate from explanatory captions and main findings.
+- Source/footer lines and page numbers use approximately 16 pt. Do not restore
+  the lower-left institutional label removed from the slide masters.
+  Keep footer information separate from explanatory captions and main findings.
 - Shorten text, reflow the layout or split a slide before shrinking main text
   to fit. Check readability, wrapping and clipping at the final slide size.
 - Apply typography consistently to themes, masters, layouts and placeholder

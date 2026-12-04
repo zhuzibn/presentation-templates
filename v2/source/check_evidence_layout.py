@@ -4,8 +4,8 @@ from PIL import Image
 from pptx import Presentation
 
 ROOT=Path(__file__).resolve().parents[1]
-for kind in ['Research','Management','Management_Blue']:
-    for lang in ['CN','EN']:
+for kind,languages in [('Research_Blue',['CN','EN']),('Management_Blue',['CN'])]:
+    for lang in languages:
         name=f'{kind}_{lang}';cn=lang=='CN'
         p=Presentation(ROOT/'intermediates'/f'{name}.pptx')
         assert len(p.slide_layouts)==12
@@ -30,5 +30,5 @@ for kind in ['Research','Management','Management_Blue']:
             elif idx in values: ph.text=values[idx]
         assert {ph.placeholder_format.idx for ph in s.placeholders}==set(values)|{10,11}
         out=ROOT/'roundtrip'/f'{name}_layout12.pptx';p.save(out)
-        assert len(Presentation(out).slides)==(17 if kind=='Research' else 15)
+        assert len(Presentation(out).slides)==(17 if kind.startswith('Research') else 15)
         print('PASS text and picture insertion:',name)

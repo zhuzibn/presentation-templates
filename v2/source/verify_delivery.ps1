@@ -3,14 +3,14 @@ $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new()
 $existed=@(Get-Process POWERPNT -ErrorAction SilentlyContinue).Count -gt 0
 . (Join-Path $PSScriptRoot 'connect_powerpoint.ps1')
-$app=Connect-MicrosoftPowerPoint (Join-Path $Folder 'Management_EN.pptx')
+$app=Connect-MicrosoftPowerPoint (Join-Path $Folder 'Management_Blue_CN.pptx')
 $oldAlerts=$app.DisplayAlerts
 $app.DisplayAlerts=2
 Write-Output ('ENGINE='+$app.Version+'; PATH='+$app.Path)
 $anchor=$app.Presentations.Add(0)
 $deck=$null
 try {
- foreach($name in @('Management_EN','Management_CN','Management_Blue_EN','Management_Blue_CN','Research_EN','Research_CN')) {
+ foreach($name in @('Research_Blue_CN','Research_Blue_EN','Management_Blue_CN')) {
   $expectedSlides=if($name.StartsWith('Research')){16}else{14}
   foreach($ext in @('.pptx','.potx')) {
    $deck=$app.Presentations.Open((Join-Path $Folder ($name+$ext)),-1,0,0)

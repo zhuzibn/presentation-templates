@@ -59,6 +59,24 @@ Use the fields below where useful; omit inapplicable fields:
 - **Reference:** `README.md`; `v2/Color_Guide.md`; `v2/source/QA.md`.
 - **Test Strategy:** Microsoft PowerPoint save/reopen, all-layout insertion, populated-placeholder checks, content and chart preservation, and native visual comparison of red and blue management variants.
 
+### [v2.2.1] | 2026-12-03
+- **Type:** fix
+- **Description:** Removed the lower-left institutional label from all six template variants and increased source/footer lines and automatic page numbers to 16 pt, including reusable layout defaults. Enlarged their text boxes to fit the new size and refreshed all PPTX/POTX files and previews.
+- **Reference:** `AGENTS.md`; `v2/README.md`; `v2/Color_Guide.md`; `v2/source/QA.md`.
+- **Test Strategy:** Microsoft PowerPoint save/reopen for all twelve files, layout insertion and replacement-text checks, original-content comparison, package-level footer-size checks, and independent visual review of all 88 slides.
+
+### [v2.3.0] | 2026-12-03
+- **Type:** feat
+- **Description:** Added navy-blue Chinese and English research presentations and reusable templates. The navy banner, table headers, emphasis and placeholder defaults retain the research layout, original logos, scientific figures, data colors and 16 pt footers. Existing red research and management deliverables are unchanged; rebuild and verification commands now include all eight variants.
+- **Reference:** `README.md`; `v2/README.md`; `v2/Color_Guide.md`; `v2/source/QA.md`.
+- **Test Strategy:** Microsoft PowerPoint save/reopen and layout insertion for all sixteen files; content, image and chart-style comparison with red research variants; footer-size and theme/default checks; independent visual review of the new research slides and populated layouts.
+
+### [v2.4.0] | 2026-12-03
+- **Type:** chore
+- **Description:** Narrowed maintenance to blue research in Chinese and English and blue management in Chinese. Moved red variants, English management and their previews to `v2/backup/`, preserving their bytes and historical validation records. Build, export, verification and index commands now target only the three maintained variants and ignore stale generated files.
+- **Reference:** `README.md`; `v2/backup/README.md`; `v2/source/QA.md`.
+- **Test Strategy:** All 32 presentation/preview hashes preserved; three-deck build, six-file content and prior native-round-trip comparison, layout replacement checks, package/style comparison with the prior generator, and identical active index generation. Native PowerPoint checks were retained from the unchanged files, not rerun.
+
 ---
 
 ## Section 2: Error & Solution Log
